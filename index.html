@@ -35,6 +35,27 @@ body.sequence-mode section.sequence-current .word{font-size:46px;min-height:135p
  body.sequence-mode section.sequence-current .word{font-size:38px;min-height:118px}
 }
 </style>
+<style id="mekteb-online-only-style">a[download],button[id*="download" i],button[class*="download" i],button[onclick*="download" i],a[id*="download" i],[data-tab*="download" i],[data-page*="download" i],#downloads,#download,#downloadBtn,#dl,[data-mekteb-online-hidden]{display:none!important}</style>
+<script id="mekteb-online-only-script">
+(function(){
+"use strict";
+const selector='a[download],button,a,[role="button"],input[type="button"],input[type="submit"],[data-tab],[data-page]';
+function isDownload(e){
+ if(!e||!e.getAttribute)return false;
+ const label=(e.textContent||e.value||'').trim();
+ if(/(?:poveznic|početni ekran|početni zaslon|izvještaj)/i.test(label))return false;
+ if(e.hasAttribute('download'))return true;
+ const attrs=['id','class','onclick','data-tab','data-page'].map(k=>e.getAttribute(k)||'').join(' ');
+ if(/\b(?:download\w*|dl|preuzmi\w*|saveHTML|exportHTML|saveGame)\b/i.test(attrs))return true;
+ return /^(?:[\s↓⬇⇩📥💾\uFE0F]*)(?:downloads?|preuzmi(?:te|t)?|sačuvaj HTML|spremi HTML)(?:\s|$)/i.test(label);
+}
+function hide(e){if(!isDownload(e))return;e.setAttribute('data-mekteb-online-hidden','');if(e.tagName==='A')e.removeAttribute('href');if('disabled'in e)e.disabled=true;}
+function scan(){document.querySelectorAll(selector).forEach(hide);document.querySelectorAll('audio,video').forEach(e=>{const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());});}
+document.addEventListener('click',function(ev){const el=ev.target&&ev.target.closest&&ev.target.closest(selector);if(isDownload(el)){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+function init(){scan();new MutationObserver(function(records){for(const r of records)for(const n of r.addedNodes){if(n.nodeType!==1)continue;if(n.matches(selector))hide(n);n.querySelectorAll(selector).forEach(hide);const media=n.matches('audio,video')?[n]:Array.from(n.querySelectorAll('audio,video'));for(const e of media){const old=e.getAttribute('controlslist')||'';if(!old.includes('nodownload'))e.setAttribute('controlslist',(old+' nodownload').trim());}}}).observe(document.body,{childList:true,subtree:true});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </head><body><main>
 <div class="credit" style="margin:6px 0 4px;position:sticky;top:0;z-index:40;background:#eef6e8;padding:6px">Pripremio: Abdo ef. Rekić</div><h1>Sura En-Nas – transkripcija</h1><p class="sub">Bismilla + 6 ajeta • transkripcija po tedžvidu • iPhone i Android</p>
 <div class="legend">Kratko objašnjenje: <span class="hard">crveno</span> = oštro h i tvrda t/d/k/z/s • <span class="roughh">h</span> = hrapavo h • <span class="soft">zeleno</span> = meko s/z • <span class="ayn">ʿ</span><span class="aynv">a/i/u</span> = ajn + vokal • <span class="madd">a</span> = obična dužina • <span class="maddx">a</span> = posebna dužina</div><div class="top">
